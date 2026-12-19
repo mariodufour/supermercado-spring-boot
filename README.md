@@ -1,5 +1,7 @@
 # 🛒 API REST - Sistema de Gestión de Supermercado
 
+![CI](https://github.com/mariodufour/supermercado-spring-boot/actions/workflows/ci.yml/badge.svg)
+
 ## 📝 Descripción
 Este proyecto es el backend de un sistema de gestión para supermercados, desarrollado como una API RESTful.
 Su objetivo es centralizar la lógica de negocio y el manejo de datos para administrar el inventario de productos, registrar ventas y controlar
