@@ -1,0 +1,43 @@
+name: CI - Build & Docker Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+defaults:
+  run:
+    working-directory: Supermercado
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Build and run tests with Maven
+        run: ./mvnw clean verify
+
+  docker-build-check:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose config
+        run: docker compose -f Supermercado/docker-compose.yml config -q
+
+      - name: Build Docker image
+        run: docker build -f Supermercado/Dockerfile Supermercado
